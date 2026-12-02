@@ -130,7 +130,7 @@ kbd{font:600 11px var(--font);color:var(--muted);border:1px solid var(--line2);b
 .chip .i{width:12px;height:12px;flex:none}
 .chip.warn{color:#fcd34d;background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.22)}
 .chip.dirty b{color:#fcd34d;font-weight:600}
-.chip.port{color:#a5f3fc;background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.2);font-family:var(--mono);font-size:11px}
+.chip.port{color:#a5f3fc;background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.2)}
 .chip.up{color:#86efac;background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.24)}
 .c-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:2px}
 .tools{display:flex;gap:4px;margin-left:auto}
@@ -327,8 +327,10 @@ const LOGS = {};
 // ---------- helpers ----------
 function hue(a) {
   if (a.hue != null) return a.hue;
-  let h = 0; for (const c of a.name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return h % 360;
+  let h = 2166136261; for (const c of a.name) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+  const x = h % 290;
+  return x < 55 ? x : x + 70; // skip the muddy yellow-green band (55-125)
 }
 function mono(a) {
   if (a.mono) return a.mono;
@@ -373,7 +375,7 @@ function score(a) {
 function chips(a) {
   const out = [];
   if (a.url && (a.running || a.up)) out.push(`<span class="chip ${a.up ? 'up' : 'port'}">${ic('globe')}${esc(port(a.url))}</span>`);
-  else if (a.url) out.push(`<span class="chip port">${esc(port(a.url))}</span>`);
+  else if (a.url) out.push(`<span class="chip port">${ic('globe')}${esc(port(a.url))}</span>`);
   const g = GIT[a.id];
   if (g) out.push(`<span class="chip ${g.changes ? 'dirty' : ''}" title="${g.changes} changed file(s)${g.ahead ? `, ${g.ahead} ahead` : ''}${g.behind ? `, ${g.behind} behind` : ''}">${ic('branch')}${esc(g.branch)}${g.changes ? ` <b>●${g.changes}</b>` : ''}${g.ahead ? ` ↑${g.ahead}` : ''}${g.behind ? ` ↓${g.behind}` : ''}</span>`);
   else if (a.git) out.push(`<span class="chip">${ic('branch')}git</span>`);
