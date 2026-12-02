@@ -1,0 +1,18 @@
+{
+  "name": "launchpad",
+  "version": "1.0.0",
+  "description": "A zero-dependency project launcher for Windows: one window to start, stop and watch every dev server, desktop app and script in your projects folder.",
+  "private": true,
+  "license": "MIT",
+  "author": "248Tech",
+  "homepage": "https://248tech.github.io/Launchpad/",
+  "repository": { "type": "git", "url": "https://github.com/248Tech/Launchpad.git" },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "test": "node test/smoke.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "os": ["win32"]
+}

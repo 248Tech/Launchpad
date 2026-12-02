@@ -1,0 +1,5 @@
+# your personal launch config (copy apps.example.json to start one)
+apps.json
+launchpad.log
+launchpad.ico
+node_modules/

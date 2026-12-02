@@ -1,0 +1,47 @@
+{
+  "$comment": "Optional. Copy to apps.json to override auto-detection for some folders. Every folder in the root still appears; entries here just replace what Launchpad guessed. Edits apply live, no restart.",
+
+  "root": "..",
+  "ignore": ["node_modules", "old-backups"],
+  "autoDetect": true,
+  "categories": ["Work", "Web & Node", "Servers", "Python", "Desktop Apps", "Scripts", "Other"],
+
+  "apps": [
+    {
+      "$comment": "A Next.js site that lives in a subfolder, with a fixed URL and extra tasks.",
+      "name": "Company Site", "dir": "company-site", "cwd": "website", "cat": "Work", "kind": "service",
+      "desc": "Marketing site and blog.",
+      "run": "npm run dev", "url": "http://localhost:3000/",
+      "actions": [
+        { "label": "Install dependencies", "run": "npm install" },
+        { "label": "Production build", "run": "npm run build" }
+      ]
+    },
+    {
+      "$comment": "A monorepo: several commands start together and share one log.",
+      "name": "Booking Platform", "dir": "booking-platform", "cat": "Work", "kind": "service", "mono": "BP",
+      "run": ["pnpm dev:api", "pnpm dev:web"],
+      "env": { "NODE_ENV": "development" }
+    },
+    {
+      "$comment": "A desktop app. exe is relative to the folder, absolute, or uses %ENV% vars.",
+      "name": "Screenshot Tool", "dir": "snapcrop", "cat": "Desktop Apps", "kind": "gui",
+      "exe": "dist\\SnapCrop.exe", "args": ["--tray"]
+    },
+    {
+      "$comment": "A Python GUI without a console window.",
+      "name": "Color Picker", "dir": "colorpal", "kind": "gui",
+      "exe": "pythonw", "args": ["colorpal.py"]
+    },
+    {
+      "$comment": "An interactive script: opens in its own PowerShell window.",
+      "name": "Deploy", "dir": "deploy-tools", "cat": "Scripts", "kind": "terminal",
+      "run": "& .\\deploy.ps1 -Target staging",
+      "note": "Asks for the SSH key passphrase."
+    },
+    {
+      "$comment": "Nothing to run: just a card with folder, VS Code and terminal buttons.",
+      "name": "Brand Assets", "dir": "design-assets", "kind": "folder", "hue": 300
+    }
+  ]
+}
